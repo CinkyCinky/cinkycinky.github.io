@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maroš Margicin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ing. Maroš Margicin — Technical Operations, Product & AI Integration Specialist. Ten years in e-commerce operations; today I build production AI systems with AI-assisted development.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maroš Margicin — Operator turned builder">
+<meta property="og:description" content="I find the bottleneck — then I build the system that removes it. Operations depth, wired to AI.">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%230f6b5e'/%3E%3C/svg%3E">
+<!-- Pri nasadení na vlastnú doménu doplň: <meta property="og:url" content="https://tvojadomena/"> a <meta property="og:image" content="https://tvojadomena/og-portfolio.jpg"> -->
+<style>
+/* ============================ TOKENS ============================ */
+:root{
+  /* light — warm stone + prussian ink + one deep teal */
+  --paper:#e8e7e1;
+  --surface:#f2f1ec;
+  --raise:#faf9f5;
+  --ink:#161d24;
+  --ink-soft:#3d4753;
+  --muted:#727a84;
+  --line:rgba(22,29,36,.14);
+  --line-soft:rgba(22,29,36,.08);
+  --accent:#0f6b5e;
+  --accent-ink:#0b5a4e;
+  --shadow:0 1px 0 rgba(22,29,36,.04), 0 18px 40px -24px rgba(22,29,36,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15181b;
+    --surface:#1b1f23;
+    --raise:#20262b;
+    --ink:#e9e7df;
+    --ink-soft:#c3c6cb;
+    --muted:#868d95;
+    --line:rgba(233,231,223,.14);
+    --line-soft:rgba(233,231,223,.07);
+    --accent:#3fb39c;
+    --accent-ink:#57c2ad;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 24px 50px -30px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15181b;
+  --surface:#1b1f23;
+  --raise:#20262b;
+  --ink:#e9e7df;
+  --ink-soft:#c3c6cb;
+  --muted:#868d95;
+  --line:rgba(233,231,223,.14);
+  --line-soft:rgba(233,231,223,.07);
+  --accent:#3fb39c;
+  --accent-ink:#57c2ad;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 24px 50px -30px rgba(0,0,0,.7);
+}
+
+:root{
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --edge: clamp(20px, 6vw, 96px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{ -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion:no-preference){ html{ scroll-behavior:smooth; } }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{ color:inherit; }
+::selection{ background:var(--accent); color:var(--paper); }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+/* lang visibility */
+html[data-lang="en"] .sk{ display:none; }
+html[data-lang="sk"] .en{ display:none; }
+
+/* mono meta */
+.mono{ font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.rule{ height:1px; background:var(--line); border:0; }
+
+/* ============================ NAV ============================ */
+nav{
+  position:sticky; top:0; z-index:60;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px var(--edge);
+  background:color-mix(in oklab, var(--paper) 88%, transparent);
+  backdrop-filter:saturate(140%) blur(10px); -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.brand{ font-family:var(--mono); font-size:13px; letter-spacing:.04em; font-weight:600; display:flex; gap:9px; align-items:center; }
+.brand .dot{ width:8px;height:8px;border-radius:50%;background:var(--accent); }
+.navtools{ display:flex; gap:8px; }
+.navtools button{
+  font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+  background:transparent; color:var(--ink-soft); border:1px solid var(--line);
+  border-radius:999px; padding:6px 11px; cursor:pointer; transition:border-color .2s, color .2s;
+}
+.navtools button:hover{ border-color:var(--accent); color:var(--accent); }
+.navtools .lang b{ color:var(--accent); }
+
+/* ============================ LAYOUT ============================ */
+main > section{ padding:0 var(--edge); }
+.wrap{ max-width:1120px; margin-inline:auto; }
+.eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); display:inline-flex; gap:8px; align-items:center; }
+.eyebrow::before{ content:""; width:22px; height:1px; background:var(--accent); display:inline-block; }
+
+h2.head{ font-family:var(--serif); font-weight:600; font-size:clamp(26px,4.4vw,40px); line-height:1.1; letter-spacing:-.01em; text-wrap:balance; margin:14px 0 0; }
+p.lead{ font-size:clamp(17px,2.2vw,20px); color:var(--ink-soft); max-width:60ch; line-height:1.55; }
+
+/* ============================ HERO ============================ */
+.hero{ padding-top:clamp(48px,10vw,110px); padding-bottom:clamp(44px,8vw,86px); }
+.hero .kick{ margin-bottom:26px; }
+.hero h1{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(40px,8.2vw,88px); line-height:1.02; letter-spacing:-.02em;
+  text-wrap:balance; max-width:16ch;
+}
+.hero h1 em{ font-style:italic; color:var(--accent); }
+.hero .sub{ margin-top:28px; font-size:clamp(17px,2.3vw,21px); color:var(--ink-soft); max-width:56ch; line-height:1.55; }
+.hero .cta{ margin-top:34px; display:flex; flex-wrap:wrap; gap:14px 16px; align-items:center; }
+.btn{
+  font-size:15px; font-weight:600; border-radius:999px; padding:13px 22px; cursor:pointer;
+  border:1px solid transparent; display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+  transition:transform .18s ease, background .2s, border-color .2s, color .2s;
+}
+.btn.solid{ background:var(--accent); color:var(--paper); }
+.btn.solid:hover{ transform:translateY(-2px); }
+.btn.line{ border-color:var(--line); color:var(--ink); }
+.btn.line:hover{ border-color:var(--accent); color:var(--accent); }
+.status{ margin-top:30px; font-family:var(--mono); font-size:12.5px; letter-spacing:.03em; color:var(--muted); display:flex; align-items:center; gap:9px; }
+.status .live{ width:8px;height:8px;border-radius:50%;background:var(--accent); position:relative; }
+.status .live::after{ content:""; position:absolute; inset:-4px; border-radius:50%; border:1px solid var(--accent); opacity:.5; animation:ping 2.6s ease-out infinite; }
+@keyframes ping{ 0%{transform:scale(.6);opacity:.7} 100%{transform:scale(1.9);opacity:0} }
+@media (prefers-reduced-motion:reduce){ .status .live::after{ animation:none; } }
+
+/* ============================ STORY ============================ */
+.story{ padding-block:clamp(40px,7vw,80px); border-top:1px solid var(--line-soft); }
+.story .grid{ display:grid; gap:26px; }
+.story .body{ max-width:64ch; }
+.story .body p{ font-size:clamp(17px,2vw,19px); color:var(--ink-soft); line-height:1.62; margin-top:16px; }
+.story .body p:first-child{ margin-top:0; }
+.story .body strong{ color:var(--ink); font-weight:600; }
+.pullquote{ font-family:var(--serif); font-style:italic; font-size:clamp(20px,3vw,27px); line-height:1.35; color:var(--ink); border-left:2px solid var(--accent); padding-left:20px; margin-top:8px; text-wrap:balance; }
+@media (min-width:860px){
+  .story .grid{ grid-template-columns:0.8fr 1.2fr; gap:60px; align-items:start; }
+}
+
+/* ============================ SYSTEMS ============================ */
+.systems{ padding-block:clamp(44px,7vw,84px); border-top:1px solid var(--line-soft); }
+.sys{ margin-top:34px; border-top:1px solid var(--line); padding-top:26px; }
+.sys .spec{ display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+.sys .spec .no{ color:var(--accent); }
+.sys .spec .badge{ border:1px solid var(--line); border-radius:999px; padding:2px 9px; }
+.sys .spec .badge.live{ color:var(--accent); border-color:color-mix(in oklab, var(--accent) 45%, var(--line)); }
+.sys h3{ font-family:var(--serif); font-weight:600; font-size:clamp(24px,3.6vw,34px); line-height:1.12; margin:12px 0 0; letter-spacing:-.01em; }
+.sys .one{ margin-top:8px; font-size:clamp(16px,2vw,19px); color:var(--ink-soft); max-width:60ch; }
+.sys .cols{ display:grid; gap:20px; margin-top:22px; }
+.sys .blk h4{ font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.sys .blk p{ font-size:15px; color:var(--ink-soft); line-height:1.55; }
+.sys .foot{ margin-top:20px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+.tags{ display:flex; flex-wrap:wrap; gap:7px; }
+.tag{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); border:1px solid var(--line); border-radius:5px; padding:3px 9px; }
+.golink{ font-family:var(--mono); font-size:13px; color:var(--accent); text-decoration:none; white-space:nowrap; border-bottom:1px solid transparent; }
+.golink:hover{ border-bottom-color:var(--accent); }
+.golink.off{ color:var(--muted); }
+.golink.study{ font-weight:600; }
+.foot-links{ display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+@media (min-width:760px){ .sys .cols{ grid-template-columns:repeat(3,1fr); gap:30px; } }
+
+/* ============================ NUMBERS ============================ */
+.numbers{ padding-block:clamp(44px,7vw,84px); border-top:1px solid var(--line-soft); }
+.readout{ margin-top:26px; display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.cell{ background:var(--surface); padding:22px 22px; }
+.cell .n{ font-family:var(--mono); font-size:clamp(26px,4.2vw,38px); font-weight:600; letter-spacing:-.01em; color:var(--ink); font-variant-numeric:tabular-nums; }
+.cell .n span{ color:var(--accent); }
+.cell .l{ font-size:14px; color:var(--muted); margin-top:6px; line-height:1.4; }
+.cell .src{ font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); opacity:.7; margin-top:9px; }
+@media (min-width:620px){ .readout{ grid-template-columns:1fr 1fr; } }
+@media (min-width:960px){ .readout{ grid-template-columns:repeat(4,1fr); } }
+
+/* ============================ EXPERTISE ============================ */
+.expertise{ padding-block:clamp(44px,7vw,84px); border-top:1px solid var(--line-soft); }
+.exp{ margin-top:26px; display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.excard{ background:var(--surface); padding:22px 22px; }
+.excard h4{ font-family:var(--serif); font-weight:600; font-size:19px; }
+.excard p{ font-size:14.5px; color:var(--ink-soft); margin-top:8px; line-height:1.5; }
+.excard .m{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+@media (min-width:760px){ .exp{ grid-template-columns:1fr 1fr; } }
+
+/* ============================ PATH ============================ */
+.path{ padding-block:clamp(44px,7vw,84px); border-top:1px solid var(--line-soft); }
+.tl{ margin-top:20px; }
+.trow{ display:grid; grid-template-columns:96px 1fr; gap:16px; padding:16px 0; border-top:1px solid var(--line-soft); align-items:baseline; }
+.trow:first-child{ border-top:0; }
+.trow .yr{ font-family:var(--mono); font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.trow .role{ font-weight:600; font-size:17px; }
+.trow .role .co{ color:var(--accent); }
+.trow .note{ color:var(--muted); font-size:14.5px; margin-top:3px; }
+@media (min-width:680px){ .trow{ grid-template-columns:130px 1fr; gap:28px; } }
+
+/* ============================ CONTACT ============================ */
+.contact{ padding-block:clamp(56px,9vw,110px); border-top:1px solid var(--line-soft); }
+.contact h2{ font-family:var(--serif); font-weight:600; font-size:clamp(30px,6vw,58px); line-height:1.06; letter-spacing:-.02em; text-wrap:balance; max-width:18ch; }
+.contact h2 em{ font-style:italic; color:var(--accent); }
+.contact .lead{ margin-top:20px; }
+.contact .links{ margin-top:30px; display:flex; flex-wrap:wrap; gap:12px; }
+footer{ padding:26px var(--edge) 40px; border-top:1px solid var(--line-soft); display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+footer .mono{ font-size:11.5px; }
+
+/* reveal */
+.rv{ opacity:0; transform:translateY(14px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.rv.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top"><span class="dot"></span>MARGICIN</a>
+  <div class="navtools">
+    <button class="lang" id="lang" aria-label="Language"><span class="en"><b>EN</b> / SK</span><span class="sk">EN / <b>SK</b></span></button>
+    <button id="theme" aria-label="Theme">☾</button>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="kick eyebrow rv"><span class="en">Operator turned builder · Košice, SK</span><span class="sk">Operátor, čo začal stavať · Košice, SK</span></div>
+    <h1 class="rv">
+      <span class="en">I find the bottleneck — then I build the <em>system</em> that removes it.</span>
+      <span class="sk">Nájdem úzke hrdlo — a postavím <em>systém</em>, ktorý ho odstráni.</span>
+    </h1>
+    <p class="sub rv">
+      <span class="en">Ten years running e-commerce operations taught me exactly where work gets stuck. Now I use AI to build the tools that unstick it — the way a marketing agent turned three days of campaign work into one.</span>
+      <span class="sk">Desať rokov v e-commerce prevádzke ma naučilo presne to, kde sa práca zasekáva. Dnes pomocou AI staviam nástroje, ktoré to odsekajú — tak, ako marketingový agent spravil z troch dní kampaňovej práce jeden.</span>
+    </p>
+    <div class="cta rv">
+      <a class="btn solid" href="#systems"><span class="en">See what I've built</span><span class="sk">Pozri, čo som postavil</span> ↓</a>
+      <a class="btn line" href="#contact"><span class="en">Get in touch</span><span class="sk">Napíš mi</span></a>
+    </div>
+    <div class="status rv"><span class="live"></span>
+      <span class="en">Now — Operations &amp; AI Lead at a €3.95M fitness e-shop</span>
+      <span class="sk">Teraz — Operations &amp; AI Lead vo fitness e-shope s obratom 3,95 mil. €</span>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="wrap grid">
+    <div class="rv">
+      <div class="eyebrow"><span class="en">The short version</span><span class="sk">Krátka verzia</span></div>
+      <blockquote class="pullquote">
+        <span class="en">“Nobody taught me to build. I just refused to keep doing things by hand.”</span>
+        <span class="sk">„Nikto ma nenaučil stavať. Len som odmietol robiť veci stále ručne.”</span>
+      </blockquote>
+    </div>
+    <div class="body rv">
+      <div class="en">
+        <p>I started on a <strong>warehouse floor at GymBeam</strong> when it had fewer than ten people — printing orders, packing boxes, asking one question over and over: <em>why are we doing this by hand?</em></p>
+        <p>That question pulled me through every layer of the business — product, procurement, supply chain, CRM, marketing — until I understood exactly where a growing e-shop leaks time and money.</p>
+        <p>When AI matured, I stopped just asking. Using <strong>AI-assisted development (vibe coding)</strong>, I began building the tools myself — and shipped two production systems solo. I'm not a from-scratch engineer, and I don't pretend to be. I'm the person who finds the real problem, picks the right tool, and gets a working system live.</p>
+      </div>
+      <div class="sk">
+        <p>Začínal som na <strong>sklade v GymBeame</strong>, keď nás bolo menej ako desať — tlačil objednávky, balil krabice a stále dokola sa pýtal: <em>prečo toto robíme ručne?</em></p>
+        <p>Tá otázka ma pretiahla každou vrstvou biznisu — produkt, nákup, supply chain, CRM, marketing — až kým som presne nepochopil, kde rastúci e-shop stráca čas a peniaze.</p>
+        <p>Keď AI dozrelo, prestal som sa len pýtať. Cez <strong>AI-assisted development (vibe coding)</strong> som si nástroje začal stavať sám — a nasadil dva produkčné systémy. Nie som from-scratch inžinier a ani to nepredstieram. Som ten, kto nájde reálny problém, vyberie správny nástroj a dostane funkčný systém do behu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section class="systems" id="systems">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="en">Systems I've built</span><span class="sk">Systémy, ktoré som postavil</span></div>
+    <h2 class="head rv"><span class="en">Two problems. Two systems. Both shipped solo.</span><span class="sk">Dva problémy. Dva systémy. Oba nasadené sám.</span></h2>
+
+    <!-- SYSTEM 01 -->
+    <article class="sys rv">
+      <div class="spec">
+        <span class="no">System 01</span>
+        <span class="en">Marketing agent</span><span class="sk">Marketingový agent</span>
+        <span class="badge"><span class="en">Private code</span><span class="sk">Kód privátny</span></span>
+      </div>
+      <h3>Iron Aesthetics Marketing Agent</h3>
+      <p class="one"><span class="en">An autonomous agent that turns a single sentence into a complete, localized email campaign for four markets.</span><span class="sk">Autonómny agent, ktorý z jednej vety spraví kompletnú lokalizovanú e-mailovú kampaň pre štyri trhy.</span></p>
+      <div class="cols">
+        <div class="blk"><h4><span class="en">The stuck point</span><span class="sk">Kde to viazlo</span></h4><p><span class="en">One newsletter for four countries took 2–3 days — translations, HTML, picking products by hand.</span><span class="sk">Jeden newsletter pre štyri krajiny trval 2–3 dni — preklady, HTML, ručný výber produktov.</span></p></div>
+        <div class="blk"><h4><span class="en">What I built</span><span class="sk">Čo som postavil</span></h4><p><span class="en">A Claude Code agent with its own memory and a live data layer over Bloomreach; deterministic product selection, native copy in 4 languages, built-in QA.</span><span class="sk">Agent v Claude Code s vlastnou pamäťou a živou dátovou vrstvou nad Bloomreachom; deterministický výber produktov, natívny text v 4 jazykoch, zabudované QA.</span></p></div>
+        <div class="blk"><h4><span class="en">The result</span><span class="sk">Výsledok</span></h4><p><span class="en">A full multi-wave campaign — 20 localized emails — now ships in a single day. Grounded in ~340k contacts.</span><span class="sk">Celý viacvlnový scenár — 20 lokalizovaných e-mailov — dnes za jeden deň. Postavené na ~340k kontaktoch.</span></p></div>
+      </div>
+      <div class="foot">
+        <div class="tags"><span class="tag">Claude Code</span><span class="tag">Python</span><span class="tag">Bloomreach API</span><span class="tag">LLM</span></div>
+        <div class="foot-links">
+          <a class="golink study" href="agent.html"><span class="en">Read the case study →</span><span class="sk">Prečítaj case study →</span></a>
+          <span class="golink off"><span class="en">Code private</span><span class="sk">Kód privátny</span></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- SYSTEM 02 -->
+    <article class="sys rv">
+      <div class="spec">
+        <span class="no">System 02</span>
+        <span class="en">Full-stack app</span><span class="sk">Full-stack aplikácia</span>
+        <span class="badge live"><span class="en">Live · open source ↗</span><span class="sk">Live · open source ↗</span></span>
+      </div>
+      <h3>Hansons Coach</h3>
+      <p class="one"><span class="en">A full-stack AI running coach that writes structured workouts straight to a Garmin watch.</span><span class="sk">Full-stack AI bežecký tréner, ktorý zapisuje štruktúrované tréningy priamo do Garmin hodiniek.</span></p>
+      <div class="cols">
+        <div class="blk"><h4><span class="en">The stuck point</span><span class="sk">Kde to viazlo</span></h4><p><span class="en">Following the Hansons method by hand means constant pace math — and generic AI coaches invent the numbers.</span><span class="sk">Hansonova metóda ručne = stále počítanie temp — a generické AI kouče si čísla vymýšľajú.</span></p></div>
+        <div class="blk"><h4><span class="en">What I built</span><span class="sk">Čo som postavil</span></h4><p><span class="en">A hybrid: a deterministic core computes every pace, the LLM only reasons and adapts to recovery data — so plans are always method-accurate.</span><span class="sk">Hybrid: deterministické jadro počíta každé tempo, LLM len rozhoduje a adaptuje podľa regenerácie — plány sú vždy verné metóde.</span></p></div>
+        <div class="blk"><h4><span class="en">The result</span><span class="sk">Výsledok</span></h4><p><span class="en">A deployed product across 159 commits — 8 screens, a ~2,435-line backend, auth, encryption, Garmin sync.</span><span class="sk">Nasadený produkt cez 159 commitov — 8 obrazoviek, ~2 435-riadkový backend, auth, šifrovanie, Garmin sync.</span></p></div>
+      </div>
+      <div class="foot">
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Supabase</span><span class="tag">Garmin API</span></div>
+        <div class="foot-links">
+          <a class="golink study" href="hansons.html"><span class="en">Read the case study →</span><span class="sk">Prečítaj case study →</span></a>
+          <a class="golink" href="https://github.com/CinkyCinky/hansons-coach" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="en">By the numbers</span><span class="sk">V číslach</span></div>
+    <h2 class="head rv"><span class="en">Impact I helped move.</span><span class="sk">Dopad, na ktorom som sa podieľal.</span></h2>
+    <div class="readout rv">
+      <div class="cell"><div class="n"><span>+71%</span></div><div class="l"><span class="en">revenue growth during my time (€2.3M → €3.95M)</span><span class="sk">rast obratu za môjho pôsobenia (2,3 → 3,95 mil. €)</span></div><div class="src">Finstat · verified</div></div>
+      <div class="cell"><div class="n">2–3d → <span>1d</span></div><div class="l"><span class="en">campaign prep, cut by the agent I built</span><span class="sk">príprava kampane, skrátená agentom</span></div><div class="src">4 markets · 20 emails</div></div>
+      <div class="cell"><div class="n">~340<span>K</span></div><div class="l"><span class="en">CRM contacts under automated lifecycle</span><span class="sk">CRM kontaktov v automatizovanom lifecykle</span></div><div class="src">Bloomreach · 12 flows</div></div>
+      <div class="cell"><div class="n"><span>2</span></div><div class="l"><span class="en">production AI systems shipped solo</span><span class="sk">produkčné AI systémy nasadené sám</span></div><div class="src">agent + full-stack app</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="en">What I bring</span><span class="sk">Čo prinášam</span></div>
+    <h2 class="head rv"><span class="en">Operations depth, wired to AI.</span><span class="sk">Hĺbka operations, napojená na AI.</span></h2>
+    <div class="exp rv">
+      <div class="excard"><div class="m">AI &amp; automation</div><h4><span class="en">Building with AI</span><span class="sk">Staviam pomocou AI</span></h4><p><span class="en">Claude Code &amp; AI-assisted development, custom LLM agents, prompt engineering, RAG-style memory, GenAI visuals (Higgsfield).</span><span class="sk">Claude Code &amp; AI-assisted development, custom LLM agenti, prompt engineering, RAG pamäť, GenAI vizuály (Higgsfield).</span></p></div>
+      <div class="excard"><div class="m">Operations &amp; logistics</div><h4><span class="en">Making warehouses fast</span><span class="sk">Zrýchľujem sklady</span></h4><p><span class="en">Real-time inventory, batch picking &amp; QR flows, variant analytics, error elimination — the unglamorous work that scales.</span><span class="sk">Real-time inventúra, batch picking &amp; QR, variantová analytika, eliminácia chýb — neglamúrová práca, čo škáluje.</span></p></div>
+      <div class="excard"><div class="m">Product &amp; e-commerce</div><h4><span class="en">Business ↔ tech bridge</span><span class="sk">Most biznis ↔ technika</span></h4><p><span class="en">Product &amp; catalog, platform migrations (Magento 2), multi-market launches, CRM &amp; lifecycle, Meta performance.</span><span class="sk">Produkt &amp; katalóg, platformové migrácie (Magento 2), launche trhov, CRM &amp; lifecycle, Meta performance.</span></p></div>
+      <div class="excard"><div class="m">Sourcing &amp; supply</div><h4><span class="en">Global supplier deals</span><span class="sk">Globálni dodávatelia</span></h4><p><span class="en">Direct sourcing in China &amp; the EU, supplier diversification, negotiation &amp; pricing, B2B procurement.</span><span class="sk">Priamy nákup v Číne a EÚ, diverzifikácia dodávateľov, vyjednávanie &amp; cenotvorba, B2B nákup.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PATH -->
+<section class="path">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="en">The path here</span><span class="sk">Cesta sem</span></div>
+    <h2 class="head rv"><span class="en">Warehouse floor to shipping AI — one throughline.</span><span class="sk">Zo skladu k nasadzovaniu AI — jedna niť.</span></h2>
+    <div class="tl rv">
+      <div class="trow"><div class="yr">2021 — <span class="en">now</span><span class="sk">teraz</span></div><div><div class="role">Iron Aesthetics <span class="co">· Operations, Product &amp; AI Integration</span></div><div class="note"><span class="en">€2.3M → €3.95M · built the AI agent · CRM, sourcing, warehouse systems</span><span class="sk">2,3 → 3,95 mil. € · postavil AI agenta · CRM, nákup, skladové systémy</span></div></div></div>
+      <div class="trow"><div class="yr">2019 — 2021</div><div><div class="role">Affinity Analytics <span class="co">· Data &amp; Operations</span></div><div class="note"><span class="en">US-market data processing — became a top performer on quality &amp; speed</span><span class="sk">Spracovanie dát pre US trh — TOP performer v kvalite aj rýchlosti</span></div></div></div>
+      <div class="trow"><div class="yr">2018 — 2019</div><div><div class="role">NANOERA <span class="co">· E-shop Consultant</span></div><div class="note"><span class="en">Independently helped kickstart 2 e-commerce stores (external)</span><span class="sk">Samostatná výpomoc pri naštartovaní 2 e-shopov (externe)</span></div></div></div>
+      <div class="trow"><div class="yr">2015 — 2018</div><div><div class="role">GymBeam <span class="co">· Product Manager</span></div><div class="note"><span class="en">Grew with the startup from &lt;10 to ~50 · Magento 2 · launched RO &amp; SI</span><span class="sk">Rástol so startupom z &lt;10 na ~50 · Magento 2 · launch RO &amp; SI</span></div></div></div>
+      <div class="trow"><div class="yr">2013 — 2015</div><div><div class="role">Tatra banka <span class="co">· Service Advisor</span></div><div class="note"><span class="en">First role — client work across branches nationwide</span><span class="sk">Prvá rola — klientska práca naprieč pobočkami</span></div></div></div>
+      <div class="trow"><div class="yr">2008 — 2013</div><div><div class="role">TUKE <span class="co">· Ing., Business Informatics</span></div><div class="note"><span class="en">Economics, IT &amp; data thinking</span><span class="sk">Ekonómia, IT &amp; dátové myslenie</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="en">Let's talk</span><span class="sk">Ozvi sa</span></div>
+    <h2 class="rv"><span class="en">Got a process that's <em>stuck?</em> That's my favorite kind of problem.</span><span class="sk">Máš proces, čo sa <em>zasekol?</em> To je môj obľúbený typ problému.</span></h2>
+    <p class="lead rv"><span class="en">Open to roles and collaborations — operations, product, or AI automation. Full-time, remote, or project-based.</span><span class="sk">Otvorený rolám aj spoluprácam — operations, produkt alebo AI automatizácie. Full-time, remote alebo projektovo.</span></p>
+    <div class="links rv">
+      <a class="btn solid" href="mailto:maros.margicin@gmail.com">maros.margicin@gmail.com</a>
+      <a class="btn line" href="https://github.com/CinkyCinky" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn line" href="https://www.linkedin.com/in/maro%C5%A1-margicin-946449131" id="li" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="mono">Ing. Maroš Margicin · Košice, SK</span>
+  <span class="mono"><span class="en">Designed &amp; built by hand.</span><span class="sk">Navrhnuté a postavené ručne.</span></span>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  /* language */
+  var lb=document.getElementById('lang');
+  function setLang(l){ root.setAttribute('data-lang',l); root.setAttribute('lang',l); try{localStorage.setItem('mm2-lang',l)}catch(e){} }
+  lb.addEventListener('click',function(){ setLang(root.getAttribute('data-lang')==='en'?'sk':'en'); });
+  var sl; try{sl=localStorage.getItem('mm2-lang')}catch(e){} setLang(sl||'en');
+  /* theme */
+  var tb=document.getElementById('theme');
+  function ico(){ var ex=root.getAttribute('data-theme'); var dark = ex? ex==='dark' : matchMedia('(prefers-color-scheme:dark)').matches; tb.textContent = dark?'☀':'☾'; }
+  tb.addEventListener('click',function(){ var cur=root.getAttribute('data-theme'); var sys=matchMedia('(prefers-color-scheme:dark)').matches; var next=cur?(cur==='dark'?'light':'dark'):(sys?'light':'dark'); root.setAttribute('data-theme',next); try{localStorage.setItem('mm2-theme',next)}catch(e){} ico(); });
+  var st; try{st=localStorage.getItem('mm2-theme')}catch(e){} if(st) root.setAttribute('data-theme',st); ico();
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',ico);
+  /* reveal */
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(rm||!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); }
+  else{ var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{threshold:.1, rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e,i){ e.style.transitionDelay=Math.min(i%4*60,180)+'ms'; io.observe(e); }); }
+  /* hide LinkedIn button until a real profile URL is set (avoids dead '#' link) */
+  var li=document.getElementById('li'); if(li && (li.getAttribute('href')||'').trim()==='#'){ li.style.display='none'; }
+})();
+</script>
+</body>
+</html>
