@@ -5,14 +5,20 @@
 <title>Maroš Margicin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ing. Maroš Margicin — Technical Operations, Product & AI Integration Specialist. Ten years in e-commerce operations; today I build production AI systems with AI-assisted development.">
+<link rel="canonical" href="https://marosmargicin.com/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://marosmargicin.com/">
 <meta property="og:title" content="Maroš Margicin — Operator turned builder">
 <meta property="og:description" content="I find the bottleneck — then I build the system that removes it. Operations depth, wired to AI.">
+<meta property="og:image" content="https://marosmargicin.com/og-preview.png">
 <meta property="og:locale" content="sk_SK">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://marosmargicin.com/">
+<meta name="twitter:title" content="Maroš Margicin — Operator turned builder">
+<meta name="twitter:description" content="I find the bottleneck — then I build the system that removes it. Operations depth, wired to AI.">
+<meta name="twitter:image" content="https://marosmargicin.com/og-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%230f6b5e'/%3E%3C/svg%3E">
-<!-- Pri nasadení na vlastnú doménu doplň: <meta property="og:url" content="https://tvojadomena/"> a <meta property="og:image" content="https://tvojadomena/og-portfolio.jpg"> -->
 <style>
 /* ============================ TOKENS ============================ */
 :root{
@@ -96,13 +102,13 @@ nav{
 }
 .brand{ font-family:var(--mono); font-size:13px; letter-spacing:.04em; font-weight:600; display:flex; gap:9px; align-items:center; }
 .brand .dot{ width:8px;height:8px;border-radius:50%;background:var(--accent); }
-.navtools{ display:flex; gap:8px; }
-.navtools button{
+.navtools{ display:flex; gap:8px; align-items:center; }
+.navtools button, .navtools a.cv-link{
   font-family:var(--mono); font-size:12px; letter-spacing:.04em;
   background:transparent; color:var(--ink-soft); border:1px solid var(--line);
-  border-radius:999px; padding:6px 11px; cursor:pointer; transition:border-color .2s, color .2s;
+  border-radius:999px; padding:6px 12px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px; transition:border-color .2s, color .2s;
 }
-.navtools button:hover{ border-color:var(--accent); color:var(--accent); }
+.navtools button:hover, .navtools a.cv-link:hover{ border-color:var(--accent); color:var(--accent); }
 .navtools .lang b{ color:var(--accent); }
 
 /* ============================ LAYOUT ============================ */
@@ -224,6 +230,7 @@ footer .mono{ font-size:11.5px; }
 <nav>
   <a class="brand" href="#top"><span class="dot"></span>MARGICIN</a>
   <div class="navtools">
+    <a class="cv-link" id="nav-cv" href="CV_Maros_Margicin_EN.pdf" download="CV_Maros_Margicin_EN.pdf" aria-label="Download CV"><span class="en">CV (PDF) ↓</span><span class="sk">CV (PDF) ↓</span></a>
     <button class="lang" id="lang" aria-label="Language"><span class="en"><b>EN</b> / SK</span><span class="sk">EN / <b>SK</b></span></button>
     <button id="theme" aria-label="Theme">☾</button>
   </div>
@@ -245,6 +252,7 @@ footer .mono{ font-size:11.5px; }
     </p>
     <div class="cta rv">
       <a class="btn solid" href="#systems"><span class="en">See what I've built</span><span class="sk">Pozri, čo som postavil</span> ↓</a>
+      <a class="btn line" id="hero-cv" href="CV_Maros_Margicin_EN.pdf" download="CV_Maros_Margicin_EN.pdf"><span class="en">Download CV (PDF)</span><span class="sk">Stiahnuť CV (PDF)</span> ↓</a>
       <a class="btn line" href="#contact"><span class="en">Get in touch</span><span class="sk">Napíš mi</span></a>
     </div>
     <div class="status rv"><span class="live"></span>
@@ -402,7 +410,16 @@ footer .mono{ font-size:11.5px; }
   var root=document.documentElement;
   /* language */
   var lb=document.getElementById('lang');
-  function setLang(l){ root.setAttribute('data-lang',l); root.setAttribute('lang',l); try{localStorage.setItem('mm2-lang',l)}catch(e){} }
+  var navCv=document.getElementById('nav-cv');
+  var heroCv=document.getElementById('hero-cv');
+  function setLang(l){
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',l);
+    var pdf = (l === 'sk') ? 'CV_Maros_Margicin_SK.pdf' : 'CV_Maros_Margicin_EN.pdf';
+    if(navCv){ navCv.setAttribute('href', pdf); navCv.setAttribute('download', pdf); }
+    if(heroCv){ heroCv.setAttribute('href', pdf); heroCv.setAttribute('download', pdf); }
+    try{localStorage.setItem('mm2-lang',l)}catch(e){}
+  }
   lb.addEventListener('click',function(){ setLang(root.getAttribute('data-lang')==='en'?'sk':'en'); });
   var sl; try{sl=localStorage.getItem('mm2-lang')}catch(e){} setLang(sl||'en');
   /* theme */
