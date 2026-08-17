@@ -230,7 +230,7 @@ footer .mono{ font-size:11.5px; }
 <nav>
   <a class="brand" href="#top"><span class="dot"></span>MARGICIN</a>
   <div class="navtools">
-    <a class="cv-link" id="nav-cv" href="CV_Maros_Margicin_EN.pdf" download="CV_Maros_Margicin_EN.pdf" aria-label="Download CV"><span class="en">CV (PDF) ↓</span><span class="sk">CV (PDF) ↓</span></a>
+    <a class="cv-link" id="nav-cv" href="CV_Maros_Margicin_EN_DESIGN.pdf" download="CV_Maros_Margicin_EN_DESIGN.pdf" aria-label="Download CV"><span class="en">CV (PDF) ↓</span><span class="sk">CV (PDF) ↓</span></a>
     <button class="lang" id="lang" aria-label="Language"><span class="en"><b>EN</b> / SK</span><span class="sk">EN / <b>SK</b></span></button>
     <button id="theme" aria-label="Theme">☾</button>
   </div>
@@ -252,7 +252,7 @@ footer .mono{ font-size:11.5px; }
     </p>
     <div class="cta rv">
       <a class="btn solid" href="#systems"><span class="en">See what I've built</span><span class="sk">Pozri, čo som postavil</span> ↓</a>
-      <a class="btn line" id="hero-cv" href="CV_Maros_Margicin_EN.pdf" download="CV_Maros_Margicin_EN.pdf"><span class="en">Download CV (PDF)</span><span class="sk">Stiahnuť CV (PDF)</span> ↓</a>
+      <a class="btn line" id="hero-cv" href="CV_Maros_Margicin_EN_DESIGN.pdf" download="CV_Maros_Margicin_EN_DESIGN.pdf"><span class="en">Download CV (PDF)</span><span class="sk">Stiahnuť CV (PDF)</span> ↓</a>
       <a class="btn line" href="#contact"><span class="en">Get in touch</span><span class="sk">Napíš mi</span></a>
     </div>
     <div class="status rv"><span class="live"></span>
@@ -415,7 +415,7 @@ footer .mono{ font-size:11.5px; }
   function setLang(l){
     root.setAttribute('data-lang',l);
     root.setAttribute('lang',l);
-    var pdf = (l === 'sk') ? 'CV_Maros_Margicin_SK.pdf' : 'CV_Maros_Margicin_EN.pdf';
+    var pdf = (l === 'sk') ? 'CV_Maros_Margicin_SK_DESIGN.pdf' : 'CV_Maros_Margicin_EN_DESIGN.pdf';
     if(navCv){ navCv.setAttribute('href', pdf); navCv.setAttribute('download', pdf); }
     if(heroCv){ heroCv.setAttribute('href', pdf); heroCv.setAttribute('download', pdf); }
     try{localStorage.setItem('mm2-lang',l)}catch(e){}

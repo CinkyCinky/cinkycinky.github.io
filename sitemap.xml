@@ -19,15 +19,27 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marosmargicin.com/CV_Maros_Margicin_SK.pdf</loc>
+    <loc>https://marosmargicin.com/CV_Maros_Margicin_SK_DESIGN.pdf</loc>
     <lastmod>2026-08-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://marosmargicin.com/CV_Maros_Margicin_EN.pdf</loc>
+    <loc>https://marosmargicin.com/CV_Maros_Margicin_EN_DESIGN.pdf</loc>
     <lastmod>2026-08-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://marosmargicin.com/CV_Maros_Margicin_SK_ATS.pdf</loc>
+    <lastmod>2026-08-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://marosmargicin.com/CV_Maros_Margicin_EN_ATS.pdf</loc>
+    <lastmod>2026-08-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
